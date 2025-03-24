@@ -1,0 +1,54 @@
+<!-- create_blog.html -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Create New Blog</title>
+    <link rel="stylesheet" href="../styles/index.css">
+</head>
+<body>
+    <div class="create-blog-container">
+        <h2>Create a New Blog</h2>
+        <form id="blogForm">
+            <label for="title">Title:</label>
+            <input type="text" id="title" name="title" required>
+    
+            <label for="category">Category:</label>
+            <select id="category" name="category">
+                <option value="reviews">Reviews</option>
+                <option value="personal">Personal Blogs</option>
+                <option value="movies">Movie Reviews</option>
+                <option value="books">Book Reviews</option>
+                <option value="food">Food Reviews</option>
+            </select>
+    
+            <label for="content">Content:</label>
+            <textarea id="content" name="content" rows="6" required></textarea>
+    
+            <button type="submit">Post Blog</button>
+        </form>
+    </div>  
+    <div class="navigation-buttons">
+        <a href="../index.html" class="home-button">Home</a>
+    </div>      
+
+    <script>
+        document.getElementById("blogForm").addEventListener("submit", function(event) {
+            event.preventDefault();
+
+            const title = document.getElementById("title").value;
+            const category = document.getElementById("category").value;
+            const content = document.getElementById("content").value;
+
+            // Save to localStorage (for now)
+            const blogs = JSON.parse(localStorage.getItem("blogs")) || [];
+            blogs.push({ title, category, content });
+            localStorage.setItem("blogs", JSON.stringify(blogs));
+
+            alert("Blog posted successfully!");
+            window.location.href = "index.html"; // Redirect to home page
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Blog Books</title>
+    <link rel="stylesheet" href="../styles/index.css">
+</head>
+<body class="books-page">
+    <div class="sidebar">
+        <ul>
+            <li class="toggle-option"><img src="../source/toggle-icon.png" alt="Toggle"><span>Toggle</span></li>
+            <li><a href="../index.html"><img src="../source/home-icon.png" alt="Home"><span>Home</span></a></li>
+            <li><a href="personal.html"><img src="../source/personal-icon.png" alt="Personal"><span>Personal Blogs</span></a></li>
+            <li><a href="travel.html"><img src="../source/travel-icon.png" alt="Travel"><span>Travel Reviews</span></a></li>
+            <li><a href="movies.html"><img src="../source/movies-icon.png" alt="Movies"><span>Movies Reviews</span></a></li>
+            <li><a href="food.html"><img src="../source/food-icon.png" alt="Food"><span>Food Reviews</span></a></li>
+        </ul>
+    </div>
+
+    <div class="main-content">
+        <a href="../markup/create-blog.html">
+            <button class="add-blog">Create New Blog</button>
+        </a>        
+        <h1>Books</h1>
+        <div id="blog-container">
+            <!-- Only reviews will be loaded here -->
+        </div>
+    </div>
+
+    <h1>Blogs in {{ books }}</h1>
+
+    {% for blog in blogs %}
+    <div class="post">
+        <h2>{{ blog[1] }}</h2> <!-- Title -->
+        <p>{{ blog[2] }}</p> <!-- Content -->
+        <p><strong>Author:</strong> {{ blog[4] }}</p>
+        <p><strong>Published:</strong> {{ blog[5] }}</p>
+    </div>
+    {% endfor %}
+
+
+    <script src="../script/index.js"></script>
+</body>
+</html>
