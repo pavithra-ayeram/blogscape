@@ -3,7 +3,7 @@ import sqlite3
 import os
 import shutil 
 
-app = Flask(__name__)
+app = Flask(__name__, template_folder="blog-website/templates")
 
 def get_db_path():
     if os.environ.get('VERCEL_ENV') == 'production':
