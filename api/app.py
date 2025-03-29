@@ -1,19 +1,26 @@
-from flask import Flask, render_template, request, jsonify
+from flask import Flask, render_template, request, redirect, url_for, jsonify
 import sqlite3
 import os
+import shutil 
 
 app = Flask(__name__)
 
-# Function to determine the correct path for the database based on the environment
 def get_db_path():
-    # Vercel's temporary storage path
     if os.environ.get('VERCEL_ENV') == 'production':
-        return '/tmp/database.db'  # Temporary storage for Vercel serverless functions
-    return 'data/database.db'  # For local development
+        tmp_db_path = "/tmp/database.db"
+        initial_db_path = "data/database.db"
+        
+        # Ensure database exists in /tmp/ by copying from project directory
+        if not os.path.exists(tmp_db_path) and os.path.exists(initial_db_path):
+            shutil.copy(initial_db_path, tmp_db_path)
 
-# Function to initialize the database if it doesn't exist
+        return tmp_db_path
+
+    return "data/database.db"
+
 def init_db():
     db_path = get_db_path()
+    os.makedirs(os.path.dirname(db_path), exist_ok=True)
     conn = sqlite3.connect(db_path)
     cursor = conn.cursor()
 
@@ -29,83 +36,67 @@ def init_db():
     conn.commit()
     conn.close()
 
-# Ensure database is initialized when the app starts
-@app.before_first_request
-def setup():
+
+with app.app_context():  # Initialize DB when the app starts
     init_db()
 
-# Function to get blogs from the database (with optional category filtering)
 def get_blogs(category=None):
     db_path = get_db_path()
     conn = sqlite3.connect(db_path)
     cursor = conn.cursor()
-
-    if category:
-        cursor.execute("SELECT id, title, content, category, author, created_at FROM blogs WHERE category = ?", (category,))
-    else:
-        cursor.execute("SELECT id, title, content, category, author, created_at FROM blogs")
-
-    blogs = cursor.fetchall()
-    conn.close()
-
+    
+    try:
+        if category:
+            cursor.execute("SELECT * FROM blogs WHERE category = ?", (category,))
+        else:
+            cursor.execute("SELECT * FROM blogs")
+        
+        blogs = cursor.fetchall()
+    except sqlite3.Error as e:
+        return f"Database error: {e}"
+    finally:
+        conn.close()
+    
     return blogs
 
-# Home route - shows all blogs
 @app.route('/')
 def home():
-    blogs = get_blogs()  # Fetch all blogs
+    blogs = get_blogs()
     return render_template('index.html', blogs=blogs)
 
-# Category-specific routes
-@app.route('/personal')
-def personal():
-    blogs = get_blogs('personal')  # Fetch blogs in "personal" category
-    return render_template('personal.html', blogs=blogs)
+@app.route('/<category>')
+def category_page(category):
+    valid_categories = ['personal', 'travel', 'movies', 'books', 'food']
+    if category in valid_categories:
+        blogs = get_blogs(category)
+        return render_template(f'{category}.html', blogs=blogs)
+    return "Category not found", 404
 
-@app.route('/travel')
-def travel():
-    blogs = get_blogs('travel')  # Fetch blogs in "travel" category
-    return render_template('travel.html', blogs=blogs)
-
-@app.route('/movies')
-def movies():
-    blogs = get_blogs('movies')  # Fetch blogs in "movies" category
-    return render_template('movies.html', blogs=blogs)
-
-@app.route('/books')
-def books():
-    blogs = get_blogs('books')  # Fetch blogs in "books" category
-    return render_template('books.html', blogs=blogs)
-
-@app.route('/food')
-def food():
-    blogs = get_blogs('food')  # Fetch blogs in "food" category
-    return render_template('food.html', blogs=blogs)
-
-# Page to create a new blog
 @app.route('/create-blog')
 def create_blog():
-    return render_template('create-blog.html')  # Render the page to create a new blog
+    return render_template('create-blog.html')
 
-# Handle the form submission for adding a new blog
 @app.route('/add_blog', methods=['POST'])
 def add_blog():
-    title = request.form['title']
-    content = request.form['content']
-    category = request.form['category']
-    author = request.form['author']
+    try:
+        title = request.form['title']
+        content = request.form['content']
+        category = request.form['category']
+        author = request.form['author']
 
-    db_path = get_db_path()
-    conn = sqlite3.connect(db_path)
-    cursor = conn.cursor()
-    
-    cursor.execute("INSERT INTO blogs (title, content, category, author) VALUES (?, ?, ?, ?)",
-                   (title, content, category, author))
-    
-    conn.commit()
-    conn.close()
+        db_path = get_db_path()
+        conn = sqlite3.connect(db_path)
+        cursor = conn.cursor()
+        
+        cursor.execute("INSERT INTO blogs (title, content, category, author) VALUES (?, ?, ?, ?)",
+                       (title, content, category, author))
+        
+        conn.commit()
+        conn.close()
 
-    return "Blog added successfully! <a href='/'>Go to Home</a>"
+        return redirect(url_for('home'))
+    except Exception as e:
+        return f"Error: {e}"
 
 if __name__ == "__main__":
     app.run(debug=True)
