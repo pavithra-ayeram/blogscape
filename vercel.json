@@ -1,5 +1,6 @@
 {
     "version": 2,
+    "python-version": "3.9",
     "builds": [
       {
         "src": "app.py",
@@ -9,7 +10,7 @@
     "routes": [
       {
         "src": "/(.*)",
-        "dest": "app.py"
+        "dest": "/app.py"
       }
     ]
   }
