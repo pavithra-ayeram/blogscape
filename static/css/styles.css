@@ -1,4 +1,4 @@
-/* styles.css */
+/* General Styles */
 body {
     font-family: 'Poppins', sans-serif;
     margin: 0;
@@ -6,7 +6,10 @@ body {
     background-color: #f0f7da;
     color: #2e3d34;
     display: flex;
+    animation: fadeIn 0.5s ease-in;
 }
+
+/* Sidebar Styles */
 .sidebar {
     width: 250px;
     height: 100vh;
@@ -23,10 +26,12 @@ body {
     flex-direction: column;
     align-items: center;
 }
+
 .sidebar.collapsed {
     width: 60px;
     align-items: center;
 }
+
 .sidebar ul {
     list-style: none;
     padding: 0;
@@ -40,35 +45,22 @@ body {
     display: flex;
     align-items: center;
     justify-content: flex-start;
-    gap: 15px; 
+    gap: 15px;
 }
 
 .sidebar ul li a {
     color: white;
     text-decoration: none;
-    font-size: 16px;
+    font-size: 18px;
     font-weight: 600;
     line-height: 1.5;
     display: flex;
     align-items: center;
     width: 100%;
-    font-size: 18px; 
-}
-
-.sidebar ul li a span {
-    color: white;
-    text-decoration: none;
-    font-size: 16px;
-    font-weight: 600;
-    line-height: 1.5;
-    display: flex;
-    align-items: center;
-    width: 100%;
-    font-size: 18px; 
 }
 
 .sidebar ul li a img {
-    width: 28px;  
+    width: 28px;
     height: 28px;
     margin-right: 10px;
 }
@@ -79,34 +71,8 @@ body {
     margin-right: 0;
 }
 
-.sidebar.collapsed ul li a span{
+.sidebar.collapsed ul li a span {
     display: none;
-}
-
-.sidebar ul li.toggle-option img {
-    width: 30px; 
-    height: 30px;
-}
-
-
-.sidebar ul li:hover {
-    background: #6a823f;  
-}
-
-
-.sidebar {
-    transition: all 0.3s ease-in-out; 
-}
-
-.main-content {
-    margin-left: 250px;
-    flex-grow: 1;
-    padding: 20px;
-    transition: margin-left 0.3s;
-}
-
-.sidebar.collapsed + .main-content {
-    margin-left: 60px; 
 }
 
 .sidebar ul li.toggle-option {
@@ -117,27 +83,34 @@ body {
     transition: background 0.3s;
     cursor: pointer;
 }
+
+.sidebar ul li.toggle-option:hover,
+.sidebar ul li:hover {
+    background: #6a823f;
+}
+
 .sidebar ul li.toggle-option img {
-    width: 24px;
-    height: 24px;
+    width: 30px;
+    height: 30px;
     margin-right: 10px;
 }
+
 .sidebar ul li.toggle-option span {
     color: white;
     font-size: 16px;
     font-weight: 600;
     line-height: 1.5;
 }
+
 .sidebar.collapsed ul li.toggle-option span {
     display: none;
 }
+
 .sidebar.collapsed ul li.toggle-option img {
     margin-right: 0;
 }
-.sidebar ul li.toggle-option:hover {
-    background: #6a823f;
-}
 
+/* Main Content Styling */
 .main-content {
     margin-left: 250px;
     flex-grow: 1;
@@ -147,15 +120,8 @@ body {
     margin: 0 auto;
 }
 
-#blog-container {
-    display: grid;
-    grid-template-columns: repeat(2, 1fr);
-    gap: 20px;
-    width: 90%; 
-    width: 1000px; 
-    margin: 0 auto; 
-    padding: 20px;
-    align-items: start; 
+.sidebar.collapsed + .main-content {
+    margin-left: 60px;
 }
 
 .main-content h1 {
@@ -164,9 +130,21 @@ body {
     margin-bottom: 20px;
 }
 
+/* Blog Container and Post Layout */
+#blog-container {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 20px;
+    width: 90%;
+    max-width: 1000px;
+    margin: 0 auto;
+    padding: 20px;
+    align-items: start;
+}
+
 .post {
     width: 90%;
-    max-height: 300px; 
+    max-height: 300px;
     padding: 20px;
     border-radius: 12px;
     background: #ffffff;
@@ -176,11 +154,11 @@ body {
     flex-direction: column;
     justify-content: space-between;
     overflow: hidden;
-    margin: 0 auto; 
+    margin: 0 auto;
 }
 
 .post:hover {
-    transform: translateY(-5px); 
+    transform: translateY(-5px);
 }
 
 .container {
@@ -198,21 +176,24 @@ body {
 }
 
 /* Category-Specific Styling */
-.personal-page { background-color: #f0f7da; }
-.travel-page { background-color: #f0f7da; }
-.movies-page { background-color: #f0f7da; }
-.books-page { background-color: #f0f7da; }
-.food-page { background-color: #f0f7da; }
+.personal-page,
+.travel-page,
+.movies-page,
+.books-page,
+.food-page {
+    background-color: #f0f7da;
+}
 
 .travel-page .sidebar ul li a span,
 .personal-page .sidebar ul li a span,
 .movies-page .sidebar ul li a span,
 .books-page .sidebar ul li a span,
 .food-page .sidebar ul li a span {
-    font-size: 16px; 
+    font-size: 16px;
     font-weight: 600;
 }
 
+/* Comment Section */
 .comment-section input {
     width: calc(100% - 20px);
     padding: 10px;
@@ -221,6 +202,7 @@ body {
     border-radius: 8px;
     font-size: 14px;
 }
+
 .comment {
     font-size: 14px;
     color: #555;
@@ -242,23 +224,18 @@ body {
     position: absolute;
     top: 20px;
     right: 20px;
-    transition: transform 0.3s ease-in-out; 
+    transition: transform 0.3s ease-in-out;
 }
 
 .add-blog:hover {
-    transform: scale(1.1); 
+    transform: scale(1.1);
 }
 
-body {
-    font-family: Arial, sans-serif;
-    background-color: #f0f7da;
-    text-align: center;
-}
-
+/* Create Blog Form Styles */
 .create-blog-container {
     width: 50%;
     margin: 50px auto;
-    background:  #f3f9e1;
+    background: #f3f9e1;
     padding: 30px;
     border-radius: 12px;
     box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
@@ -272,55 +249,35 @@ body {
     width: 100%;
 }
 
+.create-blog-form input,
+.create-blog-form textarea,
 .create-blog-form select {
-    appearance: none;
-    -webkit-appearance: none;
-    -moz-appearance: none;
     padding: 12px;
     border: 2px solid #6a823f;
     border-radius: 8px;
     font-size: 16px;
-    color: #2e3d34;
+    color: #6a823f;
     outline: none;
-    cursor: pointer;
     transition: border 0.3s ease-in-out, transform 0.2s;
+    box-sizing: border-box;
 }
 
-.create-blog-form select:hover,
-.create-blog-form select:focus {
-    background:  #f3f9e1;
-    border-color: #556b2f;
-}
-
-/* Custom arrow for dropdown */
 .create-blog-form select {
+    appearance: none;
     background-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="%232e3d34"><path d="M7 10l5 5 5-5H7z"/></svg>');
     background-repeat: no-repeat;
     background-position: right 12px center;
     background-size: 16px;
 }
 
-.create-blog-form label, 
-.create-blog-form input, 
-.create-blog-form textarea, 
-.create-blog-form select, 
+.create-blog-form label,
+.create-blog-form input,
+.create-blog-form textarea,
+.create-blog-form select,
 .create-blog-form button {
     width: 80%;
     max-width: 500px;
     text-align: center;
-}
-
-.create-blog-form input, 
-.create-blog-form textarea, 
-.create-blog-form select {
-    padding: 12px;
-    border: 2px solid #6a823f;
-    border-radius: 8px;
-    font-size: 16px;
-    color: #6a823f; 
-    outline: none;
-    transition: border 0.3s ease-in-out, transform 0.2s;
-    box-sizing: border-box;
 }
 
 .create-blog-form textarea {
@@ -339,51 +296,11 @@ button {
 }
 
 button:hover {
-    transform: scale(1.03); 
-}
-
-.back-button {
-    position: absolute;
-    top: 10px;
-    left: 10px;
-    background: #3e4e32;
-    color: white;
-    border: none;
-    padding: 10px 15px;
-    border-radius: 10px;
-    cursor: pointer;
-    transition: transform 0.3s ease-in-out;
-}
-
-.back-button:hover {
-    transform: scale(1.1);  
-}
-
-input, textarea {
-    width: 90%;
-    padding: 12px;
-    border: 2px solid #6a823f;
-    border-radius: 8px;
-    font-size: 16px; 
-    color: #6a823f; 
-    outline: none;
-}
-
-select {
-    width: 90%;
-    padding: 12px;
-    border: 2px solid #6a823f;
-    border-radius: 8px;
-    font-size: 16px;
-    color: #6a823f; 
-    outline: none;
-    transition: border 0.3s ease-in-out, transform 0.2s;
-    box-sizing: border-box;
-    text-align: center;
+    transform: scale(1.03);
 }
 
 input:focus, textarea:focus, select:focus {
-    border-color: #556b2f; 
+    border-color: #556b2f;
 }
 
 input:hover, textarea:hover, select:hover {
@@ -391,7 +308,7 @@ input:hover, textarea:hover, select:hover {
 }
 
 input::placeholder, textarea::placeholder {
-    color: #6a823f; 
+    color: #6a823f;
     opacity: 0.8;
 }
 
@@ -399,6 +316,7 @@ textarea {
     resize: vertical;
 }
 
+/* Navigation Buttons */
 .navigation-buttons {
     position: absolute;
     top: 20px;
@@ -416,7 +334,7 @@ textarea {
     display: flex;
     align-items: center;
     justify-content: center;
-    width: 80px; /* Small size */
+    width: 80px;
     height: 30px;
     text-align: center;
     transition: background 0.3s;
@@ -426,11 +344,25 @@ textarea {
     background-color: #6a823f;
 }
 
-/* Fade in the body on page load */
-body {
-    animation: fadeIn 0.5s ease-in;
+/* Back Button */
+.back-button {
+    position: absolute;
+    top: 10px;
+    left: 10px;
+    background: #3e4e32;
+    color: white;
+    border: none;
+    padding: 10px 15px;
+    border-radius: 10px;
+    cursor: pointer;
+    transition: transform 0.3s ease-in-out;
 }
 
+.back-button:hover {
+    transform: scale(1.1);
+}
+
+/* Fade-in Animation */
 @keyframes fadeIn {
     0% {
         opacity: 0;
