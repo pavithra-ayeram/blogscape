@@ -14,11 +14,11 @@
         <ul>
             <li class="toggle-option"><img src="{{ url_for('static', filename='icons/toggle-icon.png') }}" alt="Toggle"><span>Toggle</span></li>
             <li><a href="/" class="nav-link" data-category=""><img src="{{ url_for('static', filename='icons/home-icon.png') }}" alt="Home"><span>Home</span></a></li>
-            <li><a href="/personal" class="nav-link" data-category="personal"><img src="{{ url_for('static', filename='icons/personal-icon.png') }}" alt="Personal"><span>Personal</span></a></li>
-            <li><a href="/travel" class="nav-link" data-category="travel"><img src="{{ url_for('static', filename='icons/travel-icon.png') }}" alt="Travel"><span>Travel</span></a></li>
-            <li><a href="/movies" class="nav-link" data-category="movies"><img src="{{ url_for('static', filename='icons/movies-icon.png') }}" alt="Movies"><span>Movies</span></a></li>
-            <li><a href="/books" class="nav-link" data-category="books"><img src="{{ url_for('static', filename='icons/books-icon.png') }}" alt="Books"><span>Books</span></a></li>
-            <li><a href="/food" class="nav-link" data-category="food"><img src="{{ url_for('static', filename='icons/food-icon.png') }}" alt="Food"><span>Food</span></a></li>
+            <li><a href="/personal" class="nav-link" data-category="personal"><img src="{{ url_for('static', filename='icons/personal-icon.png') }}" alt="Personal"><span>Personal Blogs</span></a></li>
+            <li><a href="/travel" class="nav-link" data-category="travel"><img src="{{ url_for('static', filename='icons/travel-icon.png') }}" alt="Travel"><span>Travel Reviews</span></a></li>
+            <li><a href="/movies" class="nav-link" data-category="movies"><img src="{{ url_for('static', filename='icons/movies-icon.png') }}" alt="Movies"><span>Movie Reviews</span></a></li>
+            <li><a href="/books" class="nav-link" data-category="books"><img src="{{ url_for('static', filename='icons/books-icon.png') }}" alt="Books"><span>Book Reviews</span></a></li>
+            <li><a href="/food" class="nav-link" data-category="food"><img src="{{ url_for('static', filename='icons/food-icon.png') }}" alt="Food"><span>Restaurant Reviews</span></a></li>
         </ul>
     </nav>
 
@@ -32,10 +32,11 @@
             {% for blog in blogs %}
                 <div class="post">
                     <h2>{{ blog.title }}</h2>
-                    <p>{{ blog.content }}</p>
+                    <p>{{ blog.short_content }}</p> 
+                    <a href="{{ url_for('view_blog', blog_id=blog.id) }}">Read More</a> 
+
                     <p><strong>Author:</strong> {{ blog.author }}</p>
                     <p><strong>Category:</strong> {{ blog.category }}</p>
-                    <p><small>Posted on: {{ blog.created_at }}</small></p>
                 </div>
             {% endfor %}
 
