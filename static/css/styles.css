@@ -102,6 +102,12 @@ body {
     line-height: 1.5;
 }
 
+.sidebar .nav-link.active {
+    background-color: #6a823f;
+    color: white;
+}
+
+
 .sidebar.collapsed ul li.toggle-option span {
     display: none;
 }
@@ -369,5 +375,11 @@ textarea {
     }
     100% {
         opacity: 1;
+    }
+}
+
+@media (max-width: 768px) {
+    .blog-container {
+        grid-template-columns: 1fr; /* Single column on smaller screens */
     }
 }
