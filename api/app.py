@@ -114,44 +114,33 @@ def get_blogs():
 
     return jsonify(blogs_data)
 
+import csv
+from pathlib import Path
 
-
-# Define seeding function
 def seed_blogs():
-    blogs = [
-        Blog(
-            title="Getting Started with Flask",
-            content="Flask is a micro web framework written in Python...",
-            category="Web Development",
-            author="Alice"
-        ),
-        Blog(
-            title="Understanding SQLAlchemy ORM",
-            content="SQLAlchemy is the Python SQL toolkit and ORM that gives application developers the full power and flexibility of SQL...",
-            category="Databases",
-            author="Bob"
-        ),
-        Blog(
-            title="Why Python is Great for Beginners",
-            content="Python is known for its simple syntax and readability, making it ideal for beginners...",
-            category="Programming",
-            author="Charlie"
-        ),
-        Blog(
-            title="Deploying Flask Apps on Heroku",
-            content="Deploying your Flask application to Heroku can be done in a few steps...",
-            category="Deployment",
-            author="Diana"
-        ),
-    ]
+    file_path = Path('blogs.csv')
+    if not file_path.exists():
+        print("blogs.csv file not found.")
+        return
 
-    # Clear existing data (optional)
-    db.session.query(Blog).delete()
+    with open(file_path, newline='', encoding='utf-8') as csvfile:
+        reader = csv.DictReader(csvfile)
+        blogs = []
 
-    # Insert new data
-    db.session.bulk_save_objects(blogs)
-    db.session.commit()
-    print("Seeded blogs successfully.")
+        for row in reader:
+            blog = Blog(
+                id=int(row['id']),
+                title=row['title'],
+                content=row['content'],
+                category=row['category'],
+                author=row['author']
+            )
+            blogs.append(blog)
+
+        db.session.bulk_save_objects(blogs)
+        db.session.commit()
+        print(f"Seeded {len(blogs)} blogs from CSV.")
+
 
 with app.app_context():
     all_blogs = Blog.query.all()
