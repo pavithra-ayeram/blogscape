@@ -115,6 +115,14 @@ def get_blogs():
 
     return jsonify(blogs_data)
 
+@app.before_first_request
+def seed_data():
+    if not Blog.query.first():
+        blog = Blog(title="Hello World", content="This is my first blog!")
+        db.session.add(blog)
+        db.session.commit()
+
+
 # Create database tables
 with app.app_context():
     db.create_all()
