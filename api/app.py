@@ -6,7 +6,6 @@ import os
 app = Flask(__name__)
 app.config['SQLALCHEMY_DATABASE_URI'] = 'sqlite:///blogs.db'
 app.config['SQLALCHEMY_TRACK_MODIFICATIONS'] = False
-app.secret_key = 'your_secret_key'  # Required for flash messages
 
 db = SQLAlchemy(app)
 
@@ -115,6 +114,8 @@ def get_blogs():
 
     return jsonify(blogs_data)
 
+
+
 # Define seeding function
 def seed_blogs():
     blogs = [
@@ -152,10 +153,15 @@ def seed_blogs():
     db.session.commit()
     print("Seeded blogs successfully.")
 
-# Create database tables
 with app.app_context():
-    db.create_all()
+    all_blogs = Blog.query.all()
+    print(all_blogs)
+
 
 # Run the application
 if __name__ == "__main__":
+    with app.app_context():
+        db.drop_all()
+        db.create_all()
+        seed_blogs()
     app.run(debug=True)
