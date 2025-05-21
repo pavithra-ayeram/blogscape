@@ -55,14 +55,13 @@ def import_csv():
     return "CSV data has been imported successfully!"
 
 # View blogs by category
-@app.route('/<category>')
-def category_page(category):
-    if category not in valid_categories:
-        return "Category not found", 404
-    blogs = Blog.query.filter_by(category=category).all()
-    for blog in blogs:
-        blog.short_content = blog.content[:30] + "..." if len(blog.content) > 30 else blog.content
-    return render_template('category-page.html', blogs=blogs, category=category)
+@app.route('/category/<string:category>')
+def index(category=None):
+    if category:
+        blogs = Blog.query.filter_by(category=category).all()
+    else:
+        blogs = Blog.query.all()
+    return render_template('index.html', blogs=blogs, current_category=category)
 
 # Create a new blog
 @app.route('/create-blog', methods=['GET', 'POST'])
