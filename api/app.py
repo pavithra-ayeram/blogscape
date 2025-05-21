@@ -115,6 +115,7 @@ def get_blogs():
 
     return jsonify(blogs_data)
 
+# Define seeding function
 def seed_blogs():
     blogs = [
         Blog(
@@ -143,10 +144,13 @@ def seed_blogs():
         ),
     ]
 
+    # Clear existing data (optional)
+    db.session.query(Blog).delete()
+
+    # Insert new data
     db.session.bulk_save_objects(blogs)
     db.session.commit()
     print("Seeded blogs successfully.")
-
 
 # Create database tables
 with app.app_context():
