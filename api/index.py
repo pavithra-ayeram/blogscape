@@ -99,7 +99,6 @@ def create_blog():
     return render_template('create-blog.html')
 
 
-
 with app.app_context():
     db.create_all()
 
