@@ -1,0 +1,10 @@
+services:
+  - type: web
+    name: blog-api
+    env: python
+    plan: free
+    buildCommand: "pip install -r requirements.txt"
+    startCommand: "gunicorn api.app:app"
+    envVars:
+      - key: FLASK_ENV
+        value: production
