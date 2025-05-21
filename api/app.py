@@ -4,6 +4,7 @@ import pandas as pd
 import os
 
 app = Flask(__name__)
+app.config['TEMPLATES_AUTO_RELOAD'] = True
 app.config['SQLALCHEMY_DATABASE_URI'] = 'sqlite:///blogs.db'
 app.config['SQLALCHEMY_TRACK_MODIFICATIONS'] = False
 
@@ -117,19 +118,21 @@ def get_blogs():
 import csv
 from pathlib import Path
 
-def seed_blogs():
-    file_path = Path('blogs.csv')
-    if not file_path.exists():
-        print("blogs.csv file not found.")
+def seed_blogs_from_csv():
+    if Blog.query.first():  # Avoid reseeding if already populated
+        print("Blogs already seeded.")
+        return
+    
+    file_path = os.path.join(os.path.dirname(__file__), 'blogs.csv')
+    if not os.path.exists(file_path):
+        print("blogs.csv file not found!")
         return
 
     with open(file_path, newline='', encoding='utf-8') as csvfile:
         reader = csv.DictReader(csvfile)
         blogs = []
-
         for row in reader:
             blog = Blog(
-                id=int(row['id']),
                 title=row['title'],
                 content=row['content'],
                 category=row['category'],
@@ -139,7 +142,7 @@ def seed_blogs():
 
         db.session.bulk_save_objects(blogs)
         db.session.commit()
-        print(f"Seeded {len(blogs)} blogs from CSV.")
+        print(f"{len(blogs)} blogs seeded from CSV.")
 
 
 with app.app_context():
@@ -152,5 +155,5 @@ if __name__ == "__main__":
     with app.app_context():
         db.drop_all()
         db.create_all()
-        seed_blogs()
+        seed_blogs_from_csv()
     app.run(debug=True)
