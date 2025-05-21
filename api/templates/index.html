@@ -32,20 +32,17 @@
             {% for blog in blogs %}
                 <div class="post">
                     <h2>{{ blog.title }}</h2>
-                    <p>{{ blog.content[:150] }}...</p> 
+                    <p>{{ blog.short_content }}</p> 
                     <a href="{{ url_for('view_blog', blog_id=blog.id) }}">Read More</a> 
-
                     <p><strong>Author:</strong> {{ blog.author }}</p>
-                    <p><strong>Category:</strong> {{ blog.category }}</p>
+                    <p><strong>Category:</strong> {{ blog.category | title }}</p>
                 </div>
             {% endfor %}
-
             {% if blogs|length == 0 %}
                 <p>No blogs available in this category.</p>
             {% endif %}
         </div>
-
- 
+    </div>    
 
     <script src="{{ url_for('static', filename='js/script.js') }}"></script>
 </body>
