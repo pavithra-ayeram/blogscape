@@ -115,12 +115,37 @@ def get_blogs():
 
     return jsonify(blogs_data)
 
-@app.before_first_request
-def seed_data():
-    if not Blog.query.first():
-        blog = Blog(title="Hello World", content="This is my first blog!")
-        db.session.add(blog)
-        db.session.commit()
+def seed_blogs():
+    blogs = [
+        Blog(
+            title="Getting Started with Flask",
+            content="Flask is a micro web framework written in Python...",
+            category="Web Development",
+            author="Alice"
+        ),
+        Blog(
+            title="Understanding SQLAlchemy ORM",
+            content="SQLAlchemy is the Python SQL toolkit and ORM that gives application developers the full power and flexibility of SQL...",
+            category="Databases",
+            author="Bob"
+        ),
+        Blog(
+            title="Why Python is Great for Beginners",
+            content="Python is known for its simple syntax and readability, making it ideal for beginners...",
+            category="Programming",
+            author="Charlie"
+        ),
+        Blog(
+            title="Deploying Flask Apps on Heroku",
+            content="Deploying your Flask application to Heroku can be done in a few steps...",
+            category="Deployment",
+            author="Diana"
+        ),
+    ]
+
+    db.session.bulk_save_objects(blogs)
+    db.session.commit()
+    print("Seeded blogs successfully.")
 
 
 # Create database tables
