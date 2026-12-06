@@ -1,0 +1,92 @@
+{
+  "users": [
+    {
+      "username": "demo",
+      "email": "demo@example.com"
+    },
+    {
+      "username": "maya",
+      "email": "maya@example.com"
+    },
+    {
+      "username": "alex",
+      "email": "alex@example.com"
+    },
+    {
+      "username": "sam",
+      "email": "sam@example.com"
+    }
+  ],
+  "posts": [
+    {
+      "author": "demo",
+      "category": "personal",
+      "title": "Why I started writing every Sunday",
+      "days_ago": 3,
+      "content": "For years I told myself I would write more once life calmed down. It never did.\n\nSo I picked a boring rule instead: **every Sunday morning, one post, no editing past noon.** Some weeks the result is a few honest paragraphs. Some weeks it is a list.\n\nWhat changed:\n\n- I notice things during the week because I know I will have to write about them.\n- Finishing small beats polishing forever.\n- Looking back over a few months shows me what I actually care about.\n\nIf you want to start, lower the bar until it is almost embarrassing, then show up."
+    },
+    {
+      "author": "demo",
+      "category": "personal",
+      "title": "What building this blog taught me about shipping",
+      "days_ago": 12,
+      "content": "The first version of this blog could create posts and nothing else. No login, no editing, no way to delete a typo.\n\nIt taught me more than any tutorial did:\n\n1. **Persistence is a feature.** A demo that forgets everything on restart is not a product.\n2. **Validation belongs on the server.** The browser is a suggestion; the API is the rule.\n3. **Boring structure pays off.** Splitting the API from the frontend made both easier to test and to change.\n\nNext up: comments, and finally an image upload that does not break the layout."
+    },
+    {
+      "author": "maya",
+      "category": "travel",
+      "title": "A slow weekend in Lisbon",
+      "days_ago": 5,
+      "content": "I went to Lisbon with a list of twenty sights and came home having seen five. It was the best trip I have taken.\n\n## What worked\n\n- **Tram 28 early in the morning**, before the queues build.\n- Sitting at a miradouro with a coffee until the light turned gold.\n- Walking uphill on purpose, then letting the streets decide the route.\n\n## What I would skip\n\nThe tourist-priced restaurants near the main squares. Two streets back, lunch cost half as much and tasted better.\n\nGo for the light, stay for the hills, and leave a day empty."
+    },
+    {
+      "author": "alex",
+      "category": "travel",
+      "title": "Packing for a week with one carry-on",
+      "days_ago": 20,
+      "content": "A carry-on forces honest decisions. After a few trips, my rule is simple: **if I cannot name when I will wear it, it stays home.**\n\nMy base kit:\n\n- Three tops that all go with two bottoms\n- One light jacket that works for rain and cold evenings\n- Shoes I can walk ten kilometres in\n- A small laundry plan (a sink and a bar of soap)\n\nThe surprising part is how little I miss. Lighter bags mean fewer baggage queues, easier transfers and more energy for the actual trip."
+    },
+    {
+      "author": "sam",
+      "category": "movies",
+      "title": "Rewatching Spirited Away as an adult",
+      "days_ago": 8,
+      "content": "As a kid I remembered the spectacle: the bathhouse, the spirits, the train over the water. Watching it again, the quiet scenes hit hardest.\n\nThe film is patient. Chihiro scrubbing a bath, eating in silence, sitting on that train: nothing happens, and everything does. It trusts you to feel the weight of ordinary work.\n\n**Worth rewatching if** you only know it from childhood. You will see a story about growing up that is gentler and sadder than you remembered."
+    },
+    {
+      "author": "maya",
+      "category": "movies",
+      "title": "Why quiet thrillers beat loud ones",
+      "days_ago": 25,
+      "content": "The best thrillers I have seen rarely raise their voice. They hold a shot a little too long, let a phone ring unanswered, and trust me to be nervous on my own.\n\nLoud thrillers spend their tension quickly: a chase, a bang, a twist. Quiet ones **bank it**, and every ordinary object (a door, a car light, a text message) starts to feel loaded.\n\nIf you want a test, watch the first ten minutes. If you are already uneasy and nothing has happened, the film is doing its job."
+    },
+    {
+      "author": "alex",
+      "category": "books",
+      "title": "The Pragmatic Programmer, twenty years on",
+      "days_ago": 15,
+      "content": "Some of the technology in *The Pragmatic Programmer* has aged. The advice has not.\n\nThree ideas I keep returning to:\n\n- **Do not repeat yourself.** Knowledge should live in one place.\n- **Fix broken windows.** Small bits of neglect teach a team that neglect is fine.\n- **Tracer bullets.** Build a thin end-to-end slice first, then fill it in.\n\nThat last one shaped how I built this site: one post, from form to database to page, before any extra feature. It is a book you can open at a random page and still learn something."
+    },
+    {
+      "author": "sam",
+      "category": "books",
+      "title": "How I finally finished a 900-page novel",
+      "days_ago": 30,
+      "content": "I abandoned this book twice. The third attempt worked because I changed the plan, not my willpower.\n\n1. **Thirty pages a day**, always at the same time, right after dinner.\n2. **A character list** in the margin of the first page, updated as people appeared.\n3. **Permission to skim** the long descriptive passages without guilt.\n\nBy the halfway point the habit carried me. The ending landed harder because I had lived with those people for six weeks. Big books reward steady readers more than fast ones."
+    },
+    {
+      "author": "maya",
+      "category": "food",
+      "title": "The ramen shop by the station",
+      "days_ago": 2,
+      "content": "The best bowl of ramen I know is not in a guidebook. It sits next to the station, seats eight, and has a hand-written menu with three items.\n\n**The broth** is rich without being heavy, and the noodles keep their bite to the last mouthful. The egg is soft in the middle, exactly as it should be.\n\nTips for a first visit:\n\n- Arrive before the evening rush, or be ready to queue.\n- Order the house bowl; do not overthink it.\n- Pay cash, and leave quietly when you are done."
+    },
+    {
+      "author": "demo",
+      "category": "food",
+      "title": "Sourdough, attempt three",
+      "days_ago": 18,
+      "content": "Attempt one was a brick. Attempt two was a pancake. Attempt three finally had an open crumb and a crackly crust.\n\nWhat changed:\n\n- **A warmer spot** for the starter, so it doubled reliably.\n- **A longer, gentler bulk rise** instead of rushing to the oven.\n- **A hot Dutch oven** to trap steam in the first twenty minutes.\n\nThe loaf is not perfect, but slicing into it still felt like winning. If yours fails, change one thing at a time and keep notes."
+    }
+  ]
+}
