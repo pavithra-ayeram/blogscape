@@ -2,7 +2,7 @@
 
 A full-stack blogging platform. Readers browse, search and read posts by category; signed-in writers publish, edit and delete their own posts using Markdown.
 
-**Live demo:** https://blogscape-xdds.onrender.com
+**Live Demo:** https://blogscape-web.onrender.com/
 
 ![Home page](docs/screenshot-home.png)
 
@@ -15,6 +15,13 @@ A full-stack blogging platform. Readers browse, search and read posts by categor
 │ hash routing, no build │   Authorization:     │ rate limiting · CORS     │      │  locally)  │
 └────────────────────────┘   Bearer <token>     └──────────────────────────┘      └────────────┘
 ```
+
+### Production URLs
+
+- Frontend: https://blogscape-web.onrender.com/
+- Backend API: https://blogscape-api.onrender.com/
+- Database: Managed PostgreSQL on Render
+- API Health Check: https://blogscape-api.onrender.com/api/health
 
 | Layer | Tech |
 | --- | --- |
@@ -56,30 +63,39 @@ render.yaml          deployment blueprint
 .github/workflows/   CI
 ```
 
-## Run it locally
+**1. API (Windows)**
 
-You need Python 3.12+ and (for the frontend tests) Node 20+.
-
-**1. API**
+Open Command Prompt or the VS Code terminal:
 
 ```bash
 cd backend
-python -m venv .venv && source .venv/bin/activate      # Windows: .venv\Scripts\activate
+python -m venv .venv
+.venv\Scripts\activate
 pip install -r requirements-dev.txt
-cp .env.example .env                                    # edit SECRET_KEY
-flask --app wsgi db upgrade                             # create the tables
-flask --app wsgi seed                                   # optional sample data
+copy .env.example .env
+```
+
+Edit `.env` and set your `SECRET_KEY`.
+
+Then run:
+
+```bash
+flask --app wsgi db upgrade
+flask --app wsgi seed
 flask --app wsgi run --port 5000
 ```
 
-**2. Frontend** (in a second terminal)
+**2. Frontend (in a second terminal)**
 
 ```bash
 cd frontend
-python3 -m http.server 8080
+python -m http.server 8080
 ```
 
-Open http://localhost:8080. The seeded account is `demo` / `demo12345` (set `SEED_DEMO_PASSWORD` to change it).
+Open http://localhost:8080.
+
+The seeded account is `demo` / `demo12345`.
+
 
 ## Configuration
 
@@ -109,18 +125,49 @@ Base path `/api`. Errors always look like `{"error": {"code": "...", "message": 
 | PUT | `/posts/<id>` | Bearer (owner) | Same body as create |
 | DELETE | `/posts/<id>` | Bearer (owner) | `204` |
 | GET | `/categories` | – | Categories with post counts |
-| GET | `/health` | – | Liveness plus database check |
+| GET | /api/health | – | Liveness plus database check
+
+All API endpoints are prefixed with `/api`.
 
 ## Tests
 
+### Backend
+
 ```bash
-cd backend && pytest          # API: auth, CRUD, permissions, validation, search, pagination, rate limiting, CORS
-cd frontend && npm test       # Markdown renderer, including XSS cases
+cd backend
+pytest
 ```
 
-## Deploy to Render
+The backend test suite covers authentication, CRUD operations, ownership permissions, validation, search, pagination, rate limiting and CORS.
 
-1. Push this repository to GitHub.
-2. In Render choose **New → Blueprint** and select the repo. It reads `render.yaml` and creates the database, API and static site.
-3. If the service names `blogscape-api` / `blogscape-web` are taken, rename them in `render.yaml` and update `CORS_ORIGINS` and `API_URL` to the real URLs.
-4. On start, the API applies migrations and loads the sample posts only if the database is empty.
+### Frontend
+
+```bash
+cd frontend
+npm test
+```
+
+The frontend test suite covers the Markdown renderer, including XSS protection.
+
+## Deployment
+
+BlogScape is deployed on Render using three separate services:
+
+| Service | Technology | Deployment |
+|---|---|---|
+| Frontend | Static Site | [blogscape-web](https://blogscape-web.onrender.com/) |
+| Backend | Flask + Gunicorn | [blogscape-api](https://blogscape-api.onrender.com/) |
+| Database | PostgreSQL | Managed database on Render |
+
+### Deploy your own instance
+
+1. Push the repository to GitHub.
+2. Create a new Blueprint on Render.
+3. Connect your GitHub repository.
+4. Render reads `render.yaml` and provisions the required services.
+5. Configure the required environment variables, including `SECRET_KEY`, `DATABASE_URL`, `CORS_ORIGINS` and `API_URL`.
+6. Deploy and verify the backend using `/api/health`.
+
+The backend applies database migrations and seeds sample data when the database is empty.
+
+**Note:** Render's free web services may spin down after inactivity, causing slower initial requests. Check the current database plan and retention terms before using the free tier for permanent storage.
