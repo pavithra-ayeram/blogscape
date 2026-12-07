@@ -22,7 +22,12 @@ def client(app):
 def register(client, username="alice", email=None, password="password123"):
     return client.post(
         "/api/auth/register",
-        json={"username": username, "email": email or f"{username}@example.com", "password": password},
+        json={
+            "username": username,
+            "email": email or f"{username}@example.com",
+            "password": password,
+            "display_name": username.title(),
+        },
     )
 
 
@@ -44,3 +49,9 @@ def make_user(client):
 
 
 POST = {"title": "Hello world", "content": "My **first** post.", "category": "personal"}
+
+# A valid 1x1 PNG, as a data URL (what the frontend sends after resizing).
+PNG_DATA_URL = (
+    "data:image/png;base64,"
+    "iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mNkYPhfDwAChwGA60e6kgAAAABJRU5ErkJggg=="
+)

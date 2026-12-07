@@ -42,9 +42,14 @@ async function request(path, { method = "GET", body, auth = false, params } = {}
   return data;
 }
 
+export const avatarSrc = (user) =>
+  user && user.avatar_version ? `${BASE}/users/${encodeURIComponent(user.username)}/avatar?v=${user.avatar_version}` : null;
+
 export const api = {
   listPosts: (params) => request("/posts", { params }),
-  getPost: (id) => request(`/posts/${id}`),
+  getPost: (id) => request(`/posts/${id}`, { auth: true }), // token (if any) lets the API say whether you recommended it
+  recommend: (id) => request(`/posts/${id}/recommend`, { method: "POST", auth: true }),
+  unrecommend: (id) => request(`/posts/${id}/recommend`, { method: "DELETE", auth: true }),
   createPost: (post) => request("/posts", { method: "POST", body: post, auth: true }),
   updatePost: (id, post) => request(`/posts/${id}`, { method: "PUT", body: post, auth: true }),
   deletePost: (id) => request(`/posts/${id}`, { method: "DELETE", auth: true }),
@@ -52,4 +57,6 @@ export const api = {
   register: (payload) => request("/auth/register", { method: "POST", body: payload }),
   login: (payload) => request("/auth/login", { method: "POST", body: payload }),
   me: () => request("/auth/me", { auth: true }),
+  getProfile: (username) => request(`/users/${encodeURIComponent(username)}`),
+  updateProfile: (payload) => request("/users/me", { method: "PUT", body: payload, auth: true }),
 };

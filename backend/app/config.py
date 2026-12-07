@@ -27,7 +27,7 @@ def _split_csv(value):
 class BaseConfig:
     SQLALCHEMY_TRACK_MODIFICATIONS = False
     SQLALCHEMY_ENGINE_OPTIONS = {"pool_pre_ping": True}
-    MAX_CONTENT_LENGTH = 256 * 1024  # 256 KB request bodies are plenty for a blog post
+    MAX_CONTENT_LENGTH = 256 * 1024  # enough for a post or a small avatar upload
     JWT_ACCESS_TOKEN_EXPIRES = timedelta(hours=int(os.environ.get("JWT_EXPIRES_HOURS", "24")))
     RATELIMIT_STORAGE_URI = os.environ.get("RATELIMIT_STORAGE_URI", "memory://")
     RATELIMIT_DEFAULT = "300 per hour"

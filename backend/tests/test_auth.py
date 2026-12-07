@@ -12,7 +12,10 @@ def test_register_returns_token_and_private_user(client):
 
 
 def test_register_lowercases_username(client):
-    res = client.post("/api/auth/register", json={"username": "Carol_1", "email": "Carol@Example.com", "password": "password123"})
+    res = client.post(
+        "/api/auth/register",
+        json={"username": "Carol_1", "email": "Carol@Example.com", "password": "password123", "display_name": "Carol"},
+    )
     assert res.status_code == 201
     assert res.get_json()["user"]["username"] == "carol_1"
     assert res.get_json()["user"]["email"] == "carol@example.com"
@@ -22,7 +25,26 @@ def test_register_validation_errors(client):
     res = client.post("/api/auth/register", json={"username": "a", "email": "nope", "password": "short"})
     assert res.status_code == 422
     fields = res.get_json()["error"]["fields"]
-    assert set(fields) == {"username", "email", "password"}
+    assert set(fields) == {"username", "email", "password", "display_name"}
+
+
+def test_register_stores_profile_details(client):
+    res = client.post(
+        "/api/auth/register",
+        json={"username": "dana", "email": "d@example.com", "password": "password123",
+              "display_name": "  Dana K  ", "bio": "Hi there", "location": "Oslo"},
+    )
+    user = res.get_json()["user"]
+    assert (user["display_name"], user["bio"], user["location"]) == ("Dana K", "Hi there", "Oslo")
+    assert user["avatar_version"] is None
+
+
+def test_register_rejects_reserved_username(client):
+    res = client.post(
+        "/api/auth/register",
+        json={"username": "admin", "email": "a@example.com", "password": "password123", "display_name": "A"},
+    )
+    assert res.status_code == 422 and "username" in res.get_json()["error"]["fields"]
 
 
 def test_register_duplicates_conflict(client):

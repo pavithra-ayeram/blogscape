@@ -2,19 +2,31 @@
   "users": [
     {
       "username": "demo",
-      "email": "demo@example.com"
+      "email": "demo@example.com",
+      "display_name": "Demo Writer",
+      "bio": "Writing one post every Sunday. Mostly about small habits, good food and the odd trip.",
+      "location": "Somewhere quiet"
     },
     {
       "username": "maya",
-      "email": "maya@example.com"
+      "email": "maya@example.com",
+      "display_name": "Maya Lindqvist",
+      "bio": "I go places slowly and eat well. Travel notes, quiet films and noodle shops.",
+      "location": "Lisbon, Portugal"
     },
     {
       "username": "alex",
-      "email": "alex@example.com"
+      "email": "alex@example.com",
+      "display_name": "Alex Moreno",
+      "bio": "Software engineer who reads too much. Books, packing lists and practical advice.",
+      "location": "Valencia, Spain"
     },
     {
       "username": "sam",
-      "email": "sam@example.com"
+      "email": "sam@example.com",
+      "display_name": "Sam Okafor",
+      "bio": "Slow reader, fast talker. Long novels and films worth rewatching.",
+      "location": "Toronto, Canada"
     }
   ],
   "posts": [
@@ -87,6 +99,52 @@
       "title": "Sourdough, attempt three",
       "days_ago": 18,
       "content": "Attempt one was a brick. Attempt two was a pancake. Attempt three finally had an open crumb and a crackly crust.\n\nWhat changed:\n\n- **A warmer spot** for the starter, so it doubled reliably.\n- **A longer, gentler bulk rise** instead of rushing to the oven.\n- **A hot Dutch oven** to trap steam in the first twenty minutes.\n\nThe loaf is not perfect, but slicing into it still felt like winning. If yours fails, change one thing at a time and keep notes."
+    }
+  ],
+  "recommendations": [
+    {
+      "user": "demo",
+      "post": "A slow weekend in Lisbon"
+    },
+    {
+      "user": "demo",
+      "post": "Rewatching Spirited Away as an adult"
+    },
+    {
+      "user": "demo",
+      "post": "The Pragmatic Programmer, twenty years on"
+    },
+    {
+      "user": "demo",
+      "post": "The ramen shop by the station"
+    },
+    {
+      "user": "maya",
+      "post": "Sourdough, attempt three"
+    },
+    {
+      "user": "maya",
+      "post": "Why I started writing every Sunday"
+    },
+    {
+      "user": "maya",
+      "post": "How I finally finished a 900-page novel"
+    },
+    {
+      "user": "alex",
+      "post": "Rewatching Spirited Away as an adult"
+    },
+    {
+      "user": "alex",
+      "post": "A slow weekend in Lisbon"
+    },
+    {
+      "user": "sam",
+      "post": "The ramen shop by the station"
+    },
+    {
+      "user": "sam",
+      "post": "What building this blog taught me about shipping"
     }
   ]
 }

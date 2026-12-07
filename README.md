@@ -4,7 +4,9 @@ A full-stack blogging platform. Readers browse, search and read posts by categor
 
 **Live Demo:** https://blogscape-web.onrender.com/
 
-![Home page](docs/screenshot-home.png)
+| Home (signed in) | Profile | First-visit tour | Mobile |
+| --- | --- | --- | --- |
+| ![Home](docs/screenshot-home.png) | ![Profile](docs/screenshot-profile.png) | ![Tour](docs/screenshot-tour.png) | ![Mobile](docs/screenshot-mobile.png) |
 
 ## Architecture
 
