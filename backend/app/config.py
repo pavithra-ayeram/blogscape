@@ -14,9 +14,18 @@ def _database_url(default):
     url = os.environ.get("DATABASE_URL", "").strip()
     if not url:
         return default
-    # Some providers still hand out the legacy "postgres://" scheme.
-    if url.startswith("postgres://"):
-        url = "postgresql://" + url[len("postgres://"):]
+    return normalize_database_url(url)
+
+
+def normalize_database_url(url):
+    """Always use the psycopg2 driver for Postgres.
+
+    Providers hand out "postgres://" or "postgresql://" with no driver. SQLAlchemy 2.1 would then
+    pick psycopg 3 (not installed here) while older versions pick psycopg2, so name it explicitly.
+    """
+    for prefix in ("postgres://", "postgresql://"):
+        if url.startswith(prefix):
+            return "postgresql+psycopg2://" + url[len(prefix):]
     return url
 
 
@@ -61,7 +70,7 @@ class ProductionConfig(BaseConfig):
 class TestingConfig(BaseConfig):
     TESTING = True
     SECRET_KEY = "test-secret-key-that-is-long-enough-for-hmac-sha256"
-    SQLALCHEMY_DATABASE_URI = "sqlite:///:memory:"
+    SQLALCHEMY_DATABASE_URI = normalize_database_url(os.environ.get("TEST_DATABASE_URL", "sqlite:///:memory:"))
     SQLALCHEMY_ENGINE_OPTIONS = {}
     RATELIMIT_ENABLED = False
     CORS_ORIGINS = ["http://localhost:8080"]

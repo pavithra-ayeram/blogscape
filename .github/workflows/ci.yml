@@ -10,6 +10,19 @@ jobs:
     defaults:
       run:
         working-directory: backend
+    services:
+      postgres:
+        image: postgres:16
+        env:
+          POSTGRES_PASSWORD: postgres
+          POSTGRES_DB: blogscape
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U postgres"
+          --health-interval 5s
+          --health-timeout 5s
+          --health-retries 10
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -18,11 +31,22 @@ jobs:
           cache: pip
           cache-dependency-path: backend/requirements-dev.txt
       - run: pip install -r requirements-dev.txt
-      - run: pytest -q
-      - name: Migrations apply cleanly
-        run: flask --app wsgi db upgrade
+      - name: Tests (SQLite)
+        run: pytest -q
+      - name: Migrations and seed apply on Postgres (same steps as production start)
+        run: |
+          flask --app wsgi db upgrade
+          flask --app wsgi seed
         env:
-          DATABASE_URL: sqlite:///ci.db
+          APP_ENV: production
+          SECRET_KEY: ci-secret-key-that-is-long-enough-0123456789
+          DATABASE_URL: postgresql://postgres:postgres@localhost:5432/blogscape
+      - name: Tests (Postgres)
+        run: |
+          PGPASSWORD=postgres psql -h localhost -U postgres -c "CREATE DATABASE blogscape_test"
+          pytest -q
+        env:
+          TEST_DATABASE_URL: postgresql://postgres:postgres@localhost:5432/blogscape_test
 
   frontend:
     runs-on: ubuntu-latest

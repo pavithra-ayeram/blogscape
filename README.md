@@ -1,8 +1,8 @@
 # BlogScape
 
-A full-stack blogging platform. Readers browse, search and read posts by category; signed-in writers publish, edit and delete their own posts using Markdown.
+A full-stack blogging platform. Readers browse, search and read posts by category; signed-in writers publish, edit and delete their own posts using Markdown, add recommendations, and get a public profile page with a photo and bio.
 
-**Live Demo:** https://blogscape-web.onrender.com/
+**Live demo:** https://blogscape-web.onrender.com *(update with your own URL after deploying; the free tier sleeps when idle, so the first request can take up to a minute)*
 
 | Home (signed in) | Profile | First-visit tour | Mobile |
 | --- | --- | --- | --- |
@@ -11,37 +11,32 @@ A full-stack blogging platform. Readers browse, search and read posts by categor
 ## Architecture
 
 ```
-┌────────────────────────┐   JSON over HTTPS    ┌──────────────────────────┐      ┌────────────┐
-│ Frontend (static SPA)  │ ───────────────────► │ Flask REST API           │ ───► │ PostgreSQL │
+┌───────────────────────┐   JSON over HTTPS    ┌──────────────────────────┐      ┌────────────┐
+│ Frontend (static SPA) │ ───────────────────► │ Flask REST API           │ ───► │ PostgreSQL │
 │ HTML + CSS + ES modules│ ◄─────────────────── │ JWT auth · validation    │      │ (SQLite    │
 │ hash routing, no build │   Authorization:     │ rate limiting · CORS     │      │  locally)  │
-└────────────────────────┘   Bearer <token>     └──────────────────────────┘      └────────────┘
+└───────────────────────┘   Bearer <token>      └──────────────────────────┘      └────────────┘
 ```
-
-### Production URLs
-
-- Frontend: https://blogscape-web.onrender.com/
-- Backend API: https://blogscape-api.onrender.com/
-- Database: Managed PostgreSQL on Render
-- API Health Check: https://blogscape-api.onrender.com/api/health
 
 | Layer | Tech |
 | --- | --- |
-| Frontend | Vanilla JavaScript (ES modules), hash router, hand-written CSS, small safe Markdown renderer. No build step. |
+| Frontend | Vanilla JavaScript (ES modules), hash router, hand-written CSS, inline SVG icon set, small safe Markdown renderer. No build step. |
 | API | Python 3.12, Flask, Flask-SQLAlchemy, Flask-Migrate (Alembic), Flask-JWT-Extended, Flask-Limiter, Flask-CORS, gunicorn |
 | Database | PostgreSQL in production, SQLite for local development and tests |
-| Tests / CI | pytest (35 tests), Node's built-in test runner (11 tests), GitHub Actions |
+| Tests / CI | pytest (57 tests, run on both SQLite and Postgres in CI), Node's built-in test runner (11 tests), GitHub Actions |
 | Hosting | Render (Blueprint in `render.yaml`): web service + static site + managed Postgres |
 
 ## Features
 
-- Register, sign in and sign out (passwords hashed, stateless JWT sessions)
-- Create, read, update and delete posts; only the author can change or remove a post
-- Five categories with live post counts, full-text search, pagination
-- Markdown posts with a live preview tab; output is HTML-escaped before rendering
-- Reading time and excerpts that never cut mid-word
-- Responsive layout (collapsible sidebar on desktop, top bar on mobile), keyboard focus styles, reduced-motion support
-- Consistent JSON errors, field-level validation messages, rate limiting on auth and post creation
+- **Accounts:** register with your name, username, email and password, plus an optional bio, location and profile picture. Sign in with username or email. Passwords are hashed and sessions are stateless JWTs.
+- **Profiles:** every writer has a public page at `#/u/<username>` showing their photo, bio, location, join date, post count and recommendation count. Owners can edit it, replace or remove the photo, and write a post from there.
+- **Recommendations:** signed-in readers can press **Recommend** on any post by another author. The profile's **Recommendations** tab lists the posts that person recommends (newest first), and each post shows how many people recommend it. You can't recommend your own post, and you can undo a recommendation at any time.
+- **Posts:** create, read, update and delete; only the author can change or remove a post. Markdown with a live preview tab.
+- **Discovery:** five categories with live counts, search and pagination. Signed-in users get a "Write a post" button at the top of the home and category pages.
+- **Feed design:** every post is the same card, two per row (one on phones), showing category, title, excerpt, author, date, reading time and recommendation count. The whole card is clickable.
+- **Guided tour:** on a first visit a spotlight tour (Next / Back / Skip, Esc to close) explains the main features. "Take the tour" in the sidebar replays it.
+- **UX:** toasts, a responsive layout (collapsible sidebar on desktop, top bar on mobile), keyboard focus styles and reduced-motion support. Styling is deliberately plain and keeps the original green palette.
+- **API quality:** consistent JSON errors, field-level validation messages, rate limiting on auth, profile updates and post creation.
 
 ## Project structure
 
@@ -52,7 +47,7 @@ backend/
     config.py        development / production / testing config from env vars
     models.py        User, Post
     validators.py    request validation
-    routes/          auth.py, posts.py, meta.py (health, categories)
+    routes/          auth.py, posts.py, users.py (profiles, avatars), meta.py (health, categories)
     errors.py        JSON error handling
     cli.py           `flask seed`
   migrations/        Alembic migrations
@@ -60,44 +55,36 @@ backend/
   seed_data.json     sample users and posts
   wsgi.py            gunicorn entry point
 frontend/
-  index.html  config.js  css/  js/  assets/  tests/
+  index.html  config.js  css/  js/  tests/
+    js/  app.js (router, sidebar) views.js profile.js components.js tour.js icons.js markdown.js api.js
 render.yaml          deployment blueprint
 .github/workflows/   CI
 ```
 
-**1. API (Windows)**
+## Run it locally
 
-Open Command Prompt or the VS Code terminal:
+You need Python 3.12+ and (for the frontend tests) Node 20+.
+
+**1. API**
 
 ```bash
 cd backend
-python -m venv .venv
-.venv\Scripts\activate
+python -m venv .venv && source .venv/bin/activate      # Windows: .venv\Scripts\activate
 pip install -r requirements-dev.txt
-copy .env.example .env
-```
-
-Edit `.env` and set your `SECRET_KEY`.
-
-Then run:
-
-```bash
-flask --app wsgi db upgrade
-flask --app wsgi seed
+cp .env.example .env                                    # edit SECRET_KEY
+flask --app wsgi db upgrade                             # create the tables
+flask --app wsgi seed                                   # optional sample data
 flask --app wsgi run --port 5000
 ```
 
-**2. Frontend (in a second terminal)**
+**2. Frontend** (in a second terminal)
 
 ```bash
 cd frontend
-python -m http.server 8080
+python3 -m http.server 8080
 ```
 
-Open http://localhost:8080.
-
-The seeded account is `demo` / `demo12345`.
-
+Open http://localhost:8080. The seeded account is `demo` / `demo12345`; the tour appears on your first visit (set `SEED_DEMO_PASSWORD` to change it).
 
 ## Configuration
 
@@ -118,58 +105,49 @@ Base path `/api`. Errors always look like `{"error": {"code": "...", "message": 
 
 | Method | Path | Auth | Description |
 | --- | --- | --- | --- |
-| POST | `/auth/register` | – | `{username, email, password}` → `201 {token, user}` |
+| POST | `/auth/register` | – | `{display_name, username, email, password, bio?, location?, avatar?}` → `201 {token, user}` |
 | POST | `/auth/login` | – | `{identifier, password}` (username or email) → `{token, user}` |
 | GET | `/auth/me` | Bearer | Current user |
-| GET | `/posts` | – | Query: `category`, `q`, `page`, `per_page` (max 50) → `{items, page, per_page, total, pages}` |
-| GET | `/posts/<id>` | – | One post including full Markdown `content` |
+| GET | `/posts` | – | Query: `category`, `author`, `recommended_by`, `q`, `page`, `per_page` (max 50) → `{items, page, per_page, total, pages}`; each item has `recommend_count` |
+| GET | `/posts/<id>` | optional | One post with full Markdown `content`, `recommend_count` and `recommended_by_me` (needs a token) |
 | POST | `/posts` | Bearer | `{title, content, category}` → `201` |
+| POST / DELETE | `/posts/<id>/recommend` | Bearer | Recommend / un-recommend another author's post (idempotent) → `{recommended, recommend_count}` |
 | PUT | `/posts/<id>` | Bearer (owner) | Same body as create |
 | DELETE | `/posts/<id>` | Bearer (owner) | `204` |
+| GET | `/users/<username>` | – | Public profile: `{user, stats: {posts, recommendations}}` |
+| GET | `/users/<username>/avatar` | – | Profile picture bytes (404 if none) |
+| PUT | `/users/me` | Bearer | `{display_name, bio?, location?, avatar?}`; omit `avatar` to keep it, send `null` to remove it |
 | GET | `/categories` | – | Categories with post counts |
-| GET | /api/health | – | Liveness plus database check
-
-All API endpoints are prefixed with `/api`.
+| GET | `/health` | – | Liveness plus database check |
 
 ## Tests
 
-### Backend
-
 ```bash
-cd backend
-pytest
+cd backend && pytest          # (add TEST_DATABASE_URL=postgresql://... to run against Postgres) API: auth, profiles, avatars, recommendations, CRUD, permissions, validation, search, pagination, rate limiting, CORS
+cd frontend && npm test       # Markdown renderer, including XSS cases
 ```
 
-The backend test suite covers authentication, CRUD operations, ownership permissions, validation, search, pagination, rate limiting and CORS.
+## Deploy to Render
 
-### Frontend
+1. Push this repository to GitHub.
+2. In Render choose **New → Blueprint** and select the repo. It reads `render.yaml` and creates the database, API and static site.
+3. If the service names `blogscape-api` / `blogscape-web` are taken, rename them in `render.yaml` and update `CORS_ORIGINS` and `API_URL` to the real URLs.
+4. On start, the API applies migrations and loads the sample posts only if the database is empty.
 
-```bash
-cd frontend
-npm test
-```
+If the API won't start, check the service logs first: a crash on boot also makes `flask db upgrade` fail with "No such command 'db'", and Render keeps serving the previous build.
 
-The frontend test suite covers the Markdown renderer, including XSS protection.
+Notes: Render's free Postgres database expires after a period of time (check their current terms); for a permanent demo use a free Neon or Supabase database and set `DATABASE_URL` yourself. The seeded `demo` password is generated by Render (see the service's environment tab); visitors can simply register their own account.
 
-## Deployment
+## Security notes
 
-BlogScape is deployed on Render using three separate services:
+- Passwords are hashed with Werkzeug; the API never returns them. Emails are only returned to their owner.
+- Profile pictures are resized to 256 px in the browser, then validated server-side: JPEG/PNG/WebP only (checked by file signature, never SVG), 120 KB maximum, stored in the database so they survive redeploys.
+- Every write checks the JWT and ownership server-side; input is validated and length-limited.
+- The API is JSON-only and uses Bearer tokens (no cookies), so classic CSRF does not apply.
+- The frontend builds the DOM with text nodes; the only `innerHTML` is output of the Markdown renderer, which escapes all input first and only emits `http(s)` links.
+- Rate limits protect login, registration and post creation. They are per process (in-memory), so use Redis if you scale out.
+- The token is kept in `localStorage`, which is simple but readable by any script on the page; that is why the XSS protections above matter.
 
-| Service | Technology | Deployment |
-|---|---|---|
-| Frontend | Static Site | [blogscape-web](https://blogscape-web.onrender.com/) |
-| Backend | Flask + Gunicorn | [blogscape-api](https://blogscape-api.onrender.com/) |
-| Database | PostgreSQL | Managed database on Render |
+## Roadmap
 
-### Deploy your own instance
-
-1. Push the repository to GitHub.
-2. Create a new Blueprint on Render.
-3. Connect your GitHub repository.
-4. Render reads `render.yaml` and provisions the required services.
-5. Configure the required environment variables, including `SECRET_KEY`, `DATABASE_URL`, `CORS_ORIGINS` and `API_URL`.
-6. Deploy and verify the backend using `/api/health`.
-
-The backend applies database migrations and seeds sample data when the database is empty.
-
-**Note:** Render's free web services may spin down after inactivity, causing slower initial requests. Check the current database plan and retention terms before using the free tier for permanent storage.
+Comments, post images, drafts, tags, following writers, an RSS feed, email verification and password reset, refresh tokens or HttpOnly cookies, and integration tests against Postgres.
